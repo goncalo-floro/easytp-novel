@@ -5,7 +5,7 @@
     "pt": "Novela",
     "en": "Novel"
   },
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": {
     "pt": "Faz visual novels com personagens, expressões, stats, escolhas e vários finais, para o browser, o telemóvel, o Ren'Py e o ink.",
     "en": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink."
