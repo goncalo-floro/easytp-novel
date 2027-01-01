@@ -426,7 +426,7 @@ style quick_button_text:
 screen main_menu():
     tag menu
     add ${place ? `"bg ${py(place)}"` : 'Solid("#120d1c")'}
-${cast.map((id, i) => `    add "${py(id)} ${py(Object.keys(story.characters[id].faces)[0])}" at spot(${cast.length === 1 ? 74 : 92 - (cast.length - 1 - i) * 26}, big=${story.characters[id].size ?? 1})\n`).join("")}    add Transform(Solid("#08050e"), alpha=0.62) xsize ${cast.length ? 620 : 1280}
+${cast.map((id, i) => `    add "${py(id)} ${py(Object.keys(story.characters[id].faces)[0])}" at spot(${cast.length === 1 ? 74 : 86 - (cast.length - 1 - i) * 24}, big=${story.characters[id].size ?? 1})\n`).join("")}    add Transform(Solid("#08050e"), alpha=0.62) xsize ${cast.length ? 620 : 1280}
     vbox:
         xpos 76
         yalign 0.5

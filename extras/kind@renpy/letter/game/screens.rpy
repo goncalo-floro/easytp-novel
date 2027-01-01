@@ -178,8 +178,8 @@ style quick_button_text:
 screen main_menu():
     tag menu
     add "bg praia"
-    add "rui shy" at spot(66, big=1)
-    add "ana calm" at spot(92, big=1)
+    add "rui shy" at spot(62, big=1)
+    add "ana calm" at spot(86, big=1)
     add Transform(Solid("#08050e"), alpha=0.62) xsize 620
     vbox:
         xpos 76

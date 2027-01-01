@@ -15,7 +15,7 @@ Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_tem
 - **Tudo muda:** letras, caixa das falas, cores, ecrã do título, música e sons teus. Nada toca por omissão.
 - **Diz se falta alguma coisa.** A cada mudança, a história é jogada por todos os caminhos: avisa se algum não tem saída, e mostra como se chega a cada final.
 
-![O jogo: o título, uma fala, as escolhas e uma escolha trancada](demo/jogo.png)
+![O jogo: o título, uma fala, as escolhas e uma escolha trancada](demo/jogo.jpg)
 
 ## O que sai
 
