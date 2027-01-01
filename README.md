@@ -2,7 +2,7 @@
 
 Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_templates) que faz visual novels: personagens com expressões, escolhas que contam, stats que mudam quem está à tua frente, e vários finais. Escreves a história e joga-se logo.
 
-### [▶ Abrir a Novela](https://goncalo-floro.github.io/easytp-novel/)
+### [▶ Abrir a Novela](https://goncalo-floro.github.io/easytp-novel/) · [Instalar no Claude](https://claude.ai/customize/plugins/id/d8079d1e-c0a3-44eb-84f6-733afae31953%40anthropic-plugin-directory?via=directory)
 
 ![A história em pastas à esquerda, o palco ao meio com três escolhas, e o que a escolha muda à direita](demo/interface.png)
 
