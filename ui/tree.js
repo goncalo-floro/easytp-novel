@@ -1,7 +1,7 @@
 "use strict";
 // A história em pastas: cada capítulo é uma pasta, cada escolha abre outra lá dentro, e os finais são carimbos.
 const Tree = {
-  open(at, line = null) { App.at = at; App.line = line; const key = `${at.kind}:${at.id}`; App.folded.delete(key); document.body.classList.remove("folders"); tab("story"); },
+  open(at, line = null) { App.at = at; App.line = line; const key = `${at.kind}:${at.id}`; App.folded.delete(key); document.body.classList.remove("folders"); tab("story"); document.querySelector("#tree [aria-current=true]")?.scrollIntoView({ block: "nearest" }); },
   is: (kind, id) => App.at.kind === kind && App.at.id === id,
   /** O que há de errado num sítio, para a marca ao lado do nome. */
   dot(kind, id) { const at = `${{ scene: "scenes", ending: "endings", chapter: "chapters" }[kind]}.${id}`, all = App.issues.filter(e => e.at === at || e.at.startsWith(`${at}.`)); return all.length ? el("i", { className: all.some(e => !e.warn) ? "dot bad" : "dot", title: all.map(e => e.text).join("\n") }) : null; },

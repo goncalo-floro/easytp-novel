@@ -2,13 +2,14 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import '../ui/lang.js'; import '../ui/world.js'; import '../ui/core.js';
+import '../ui/lang.js';
+for (const f of ['story', 'core', 'draw', 'people', 'places', 'examples']) await import(`../ui/${f}.js`);
 
 const root = fileURLToPath(new URL('..', import.meta.url)), used = new Set(), wrong = [];
-// Os nomes das personagens, dos objetos, dos temas e das cores vêm aos pares
-const pairs = [...['THEMES', 'PEOPLE', 'MONSTERS', 'ITEMS'].flatMap(k => Object.values(Core[k])), ...[...readFileSync(path.join(root, 'ui/base.js'), 'utf8').split('COLOR_NAMES = {')[1].split('};')[0].matchAll(/\["([^"]+)", "([^"]+)"\]/g)].map(m => [m[1], m[2]])];
+// Os nomes dos desenhos e dos finais vêm aos pares
+const pairs = [People.CUTS, People.TOPS, People.MOODS, People.EXTRAS, Places.SCENES, Places.TIMES, Core.KINDS, Examples.KINDS].flatMap(o => Object.values(o));
 const text = String.raw`("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')`;
-const files = [...readdirSync(path.join(root, 'ui')).filter(f => f.endsWith('.js') && !['lang.js', 'tutorial.js', 'core.js', 'export.js', 'drawn.js', 'world.js', 'examples.js', 'art.js', 'play.js'].includes(f)).map(f => `ui/${f}`), 'site/host.js'];
+const files = [...readdirSync(path.join(root, 'ui')).filter(f => f.endsWith('.js') && !['lang.js', 'tutorial.js', 'story.js', 'core.js', 'draw.js', 'people.js', 'places.js', 'play.js', 'reader.js', 'examples.js', 'renpy.js', 'ink.js', 'export.js'].includes(f)).map(f => `ui/${f}`), 'site/host.js'];
 for (const file of files) {
     const code = readFileSync(path.join(root, file), 'utf8').split('/** O README')[0]; // os guias só há em português e inglês
     const calls = code.match(/(?<![\w.$])(?:L|say)\((?=["'`])/g)?.length ?? 0, found = [...code.matchAll(new RegExp(String.raw`(?<![\w.$])(?:L|say)\(${text},\s*${text}`, 'g'))];
