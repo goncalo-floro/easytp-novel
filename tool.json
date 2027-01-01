@@ -1,0 +1,19 @@
+{
+  "easytp": 1,
+  "id": "novel",
+  "name": { "pt": "Novela", "en": "Novel" },
+  "version": "0.1.0",
+  "description": {
+    "pt": "Faz visual novels com personagens, expressões, stats, escolhas e vários finais, para o browser, o telemóvel, o Ren'Py e o ink.",
+    "en": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink."
+  },
+  "bases": { "web": { "pt": "Browser, telemóvel e Windows", "en": "Browsers, phones and Windows" }, "renpy": "Ren'Py 8", "ink": { "pt": "ink (Unity, Godot, Unreal)", "en": "ink (Unity, Godot, Unreal)" }, "script": { "pt": "Guião e falas", "en": "Script and lines" } },
+  "options": {
+    "kind": {
+      "type": "choice",
+      "name": { "pt": "Começar com", "en": "Start with" },
+      "choices": { "letter": { "pt": "A carta sem nome", "en": "The unsigned letter" }, "castle": { "pt": "Meia-noite no castelo", "en": "Midnight at the castle" }, "blank": { "pt": "História vazia", "en": "Empty story" } }
+    },
+    "tests": { "type": "bool", "default": true, "name": { "pt": "Com testes, que correm sozinhos no GitHub (só para o browser)", "en": "With tests that run by themselves on GitHub (browser only)" } }
+  }
+}

@@ -69,7 +69,7 @@ globalThis.Play = (() => {
     function choose(index) { if (session?.now?.type !== "choices") return; const c = story.scenes[session.s.scene].choices[index]; log.push({ who: "", choice: true, text: c.text, at: session.past.length }); show(session.choose(index)); view.focus({ preventScroll: true }); }
     function undo() { if (!session) return; const now = session.undo(); if (!now) return; auto = skipping = false; while (log.length && log.at(-1).at >= session.past.length) log.pop(); if (now.type === "wait" || now.type === "chapter") { if (session.past.length) return undo(); } show(now, { quiet: true }); typing?.done(); }
     function again() { let now; do now = session.undo(); while (now && now.type !== "choices"); while (log.length && log.at(-1).at >= session.past.length) log.pop(); if (now) show(now, { quiet: true }); }
-    function begin() { session = new Story.Session(story, { ended: [...ended], from }); log = []; show(session.next()); view.focus({ preventScroll: true }); }
+    function begin(more) { session = new Story.Session(story, { ended: [...ended, ...(more?.ended ?? [])], from }); log = []; show(session.next()); view.focus({ preventScroll: true }); }
     function ask() { if (!story.player?.ask) return begin(); const input = make("input", { value: player, maxLength: 24, ariaLabel: story.player.ask }), form = make("form", { onsubmit: e => { e.preventDefault(); player = input.value.trim() || story.player.name || "…"; begin(); } }, make("h2", {}, story.player.ask || w.name), input, make("button", { className: "main" }, w.go)); over.className = "vn-over vn-ask"; over.replaceChildren(form); input.focus(); input.select(); }
 
     function title() {
