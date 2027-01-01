@@ -14,7 +14,7 @@ globalThis.Core = (() => {
     const conds = conditions(story).flatMap(([, c]) => S.cond(c).flat()).filter(Boolean), stats = new Set(conds.filter(t => t.kind === "stat").map(t => t.id)), flags = new Set(conds.filter(t => t.kind === "has").map(t => t.id)), seen = new Set(conds.filter(t => t.kind === "seen").map(t => t.id));
     for (let more = true; more;) { more = false; for (const [id, d] of Object.entries(story.stats ?? {})) if (!stats.has(id) && (d.levels ?? []).some(l => list(l.flag).some(f => flags.has(f)) || Object.keys(l.add ?? {}).some(k => stats.has(k)))) { stats.add(id); more = true; } }
     const levels = new Set([...stats].filter(id => (story.stats[id]?.levels ?? []).some(l => l.add || l.flag))), key = (scene, s) => `${scene}|${[...stats].map(k => s.stats[k])}|${s.flags.filter(f => flags.has(f) || f.startsWith("once:")).sort()}|${s.seen.filter(f => seen.has(f)).sort()}|${s.reached.filter(r => levels.has(r.split(":")[0])).sort()}`;
-    let result, ended = [];
+    let result, ended = []; const replay = conds.some(t => t.kind === "ended");
     for (let round = 0; round < 4; round++) { // um final já visto pode abrir outro, quando se joga outra vez
       const routes = {}, scenes = new Set(), choices = new Set(), stuck = new Map(), ends = new Set(), start = S.fresh(story, ended), done = new Set(), line = [{ scene: start.scene, s: start, path: [] }]; let full = true;
       const run = (steps, s) => { for (const x of steps ?? []) if (x.if === undefined || S.test(x.if, s)) S.change(story, s, x); };
@@ -26,13 +26,13 @@ globalThis.Core = (() => {
         else { const n = typeof at.next === "string" ? (S.opens(story, at.next, s, scene) ? at.next : null) : list(at.next).find(n => S.test(n.if, s) && S.opens(story, n.to, s, scene))?.to; if (!n) { if (!stuck.has(scene)) stuck.set(scene, path); } else go(n, structuredClone(s), path); }
       }
       if (!result) result = { scenes, choices, ends, stuck, routes, full, states: done.size }; else { for (const k of ["scenes", "choices", "ends"]) for (const x of { scenes, choices, ends }[k]) result[k].add(x); for (const [k, v] of stuck) if (!result.stuck.has(k)) result.stuck.set(k, v); result.routes = { ...Object.fromEntries(Object.entries(routes).map(([k, v]) => [k, v])), ...result.routes }; result.again ??= {}; for (const e of ends) if (!ended.includes(e) && round) result.again[e] = true; result.full &&= full; result.states += done.size; }
-      if ([...ends].every(e => ended.includes(e)) || !ends.size) break; ended = [...new Set([...ended, ...ends])];
+      if (!replay || [...ends].every(e => ended.includes(e)) || !ends.size) break; ended = [...new Set([...ended, ...ends])];
     }
     return result;
   }
 
-  /** O que está mal: [{ at, text, warn }]. say escolhe a língua. */
-  function check(story, say = (pt, en) => en, { deep = true } = {}) {
+  /** O que está mal: [{ at, text, warn }]. say escolhe a língua. Em solved fica o que solve descobriu. */
+  function check(story, say = (pt, en) => en, { deep = true, limit } = {}) {
     const out = [], bad = (at, pt, en) => out.push({ at, text: say(pt, en) }), warn = (at, pt, en) => out.push({ at, text: say(pt, en), warn: true });
     if (!story || typeof story !== "object") { bad("", "isto não é uma história", "this is not a story"); return out; }
     if (!story.name) bad("name", "falta o nome", "the name is missing"); if (!Array.isArray(story.chapters) || !story.chapters.length) bad("chapters", "falta pelo menos um capítulo", "at least one chapter is needed"); if (!story.scenes || !Object.keys(story.scenes).length) bad("scenes", "falta pelo menos uma cena", "at least one scene is needed"); if (out.length) return out;
@@ -47,7 +47,7 @@ globalThis.Core = (() => {
     for (const [id, s] of Object.entries(scenes)) { has(`scenes.${id}`, places, s.place, "o cenário", "place"); has(`scenes.${id}`, sounds, s.music, "a música", "music"); for (const e of exits(s)) target(`scenes.${id}`, e.to); (s.choices ?? []).forEach((c, i) => { if (!c.text) bad(`scenes.${id}.choices[${i}]`, "falta o texto da escolha", "the choice has no text"); }); if (!s.choices?.length && !list(s.next).length) bad(`scenes.${id}`, "não leva a lado nenhum (falta “next” ou “choices”)", "it leads nowhere (“next” or “choices” is missing)"); if (s.choices?.length && s.next !== undefined) warn(`scenes.${id}`, "tem escolhas, por isso o “next” não conta", "it has choices, so “next” is ignored"); }
     for (const [id, e] of Object.entries(endings)) { if (!e.title) bad(`endings.${id}`, "falta o título", "the title is missing"); has(`endings.${id}`, places, e.place, "o cenário", "place"); } if (!Object.keys(endings).length) bad("endings", "falta pelo menos um final", "at least one ending is needed");
     if (!deep || out.some(e => !e.warn)) return out;
-    const r = solve(story); for (const [id, path] of r.stuck) bad(`scenes.${id}`, `pode ficar sem saída: todos os caminhos ficam trancados${path.length ? `. Acontece depois de ${path.slice(-3).map(p => `“${p.text}”`).join(", ")}` : ""}`, `it can get stuck: every way out is locked${path.length ? `. It happens after ${path.slice(-3).map(p => `“${p.text}”`).join(", ")}` : ""}`);
+    const r = out.solved = solve(story, limit); for (const [id, path] of r.stuck) bad(`scenes.${id}`, `pode ficar sem saída: todos os caminhos ficam trancados${path.length ? `. Acontece depois de ${path.slice(-3).map(p => `“${p.text}”`).join(", ")}` : ""}`, `it can get stuck: every way out is locked${path.length ? `. It happens after ${path.slice(-3).map(p => `“${p.text}”`).join(", ")}` : ""}`);
     if (!r.full) { warn("", "a história tem caminhos a mais para os ver todos, por isso não confirmo o que nunca se alcança", "the story has too many paths to see them all, so I can't confirm what is never reached"); return out; }
     for (const id of Object.keys(scenes)) if (!r.scenes.has(id)) warn(`scenes.${id}`, `nunca se chega à cena “${scenes[id].title ?? id}”`, `scene “${scenes[id].title ?? id}” is never reached`); else scenes[id].choices?.forEach((c, i) => { if (!r.choices.has(`${id}:${i}`)) warn(`scenes.${id}.choices[${i}]`, `a escolha “${c.text}” nunca se destranca`, `choice “${c.text}” is never unlocked`); });
     for (const id of Object.keys(endings)) if (!r.ends.has(id)) warn(`endings.${id}`, `nunca se chega ao final “${endings[id].title}”`, `ending “${endings[id].title}” is never reached`); return out;
