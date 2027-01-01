@@ -25,8 +25,8 @@ function restore(text) { App.story = JSON.parse(text); App.last = text; App.line
 /** O que estava aberto pode já não existir. */
 function settled() { const s = Tale(), { kind, id } = App.at; if (!(kind === "chapter" ? s.chapters.some(c => c.id === id) : kind === "ending" ? s.endings?.[id] : s.scenes[id])) { App.at = { kind: "scene", id: s.chapters.flatMap(c => c.scenes)[0] }; App.line = null; } if (!s.characters[App.person]) App.person = Object.keys(s.characters)[0] ?? ""; }
 const undo = () => { settle(); if (App.past.length) { App.future.push(App.last); restore(App.past.pop()); } }, redo = () => { settle(); if (App.future.length) { App.past.push(App.last); restore(App.future.pop()); } };
-const pack = () => JSON.stringify({ story: Tale(), at: App.at, folded: [...App.folded], seen: Tutorial.seen });
-const save = () => { clearTimeout(saving); saving = setTimeout(() => easytp.save(pack()), 800); };
+const draftOf = () => JSON.stringify({ story: Tale(), at: App.at, folded: [...App.folded], seen: Tutorial.seen });
+const save = () => { clearTimeout(saving); saving = setTimeout(() => easytp.save(draftOf()), 800); };
 const buttons = () => { $("undo").disabled = !App.past.length && snapshot() === App.last; $("redo").disabled = !App.future.length; };
 const notice = (text, time = 6000) => { $("notice").textContent = text; clearTimeout(notice.timer); notice.timer = setTimeout(() => { $("notice").textContent = ""; }, time); };
 

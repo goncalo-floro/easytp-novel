@@ -159,6 +159,21 @@
     "js document.documentElement.scrollWidth <= innerWidth",
     "see Escolhas"
    ]
+  },
+  {
+   "name": "Mudar a língua a meio",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "click Uma noite, uma chave e um feitiço",
+    "click Aspeto",
+    "type Nome = Outra noite",
+    "choose #language = English",
+    "see Every path reaches an ending.",
+    "js App.story.name === 'Outra noite'",
+    "choose #language = Deutsch",
+    "see Alle Wege führen zu einem Ende."
+   ]
   }
  ]
 }
