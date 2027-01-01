@@ -44,6 +44,10 @@
         "blank": {
           "pt": "História vazia",
           "en": "Empty story"
+        },
+        "editor": {
+          "pt": "O que fiz na interface",
+          "en": "What I made in the editor"
         }
       }
     },

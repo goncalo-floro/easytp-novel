@@ -13,5 +13,9 @@ for (const base of Export.BASES) for (const [file, data] of Object.entries(Expor
 // Os exemplos, para quem cria sem abrir a interface
 for (const base of Export.BASES) {
     rmSync(path.join(root, `extras/kind@${base}`), { recursive: true, force: true });
-    for (const kind of Object.keys(Examples.KINDS)) write(path.join(root, `extras/kind@${base}/${kind}`), Export.build({ ...Examples.make(kind, 'pt'), name: '{{nome}}' }, base), root);
+    for (const kind of Object.keys(Examples.KINDS)) {
+        const files = Export.build({ ...Examples.make(kind, 'pt'), name: '{{nome}}' }, base), options = 'game/options.rpy';
+        if (files[options]) files[options] = files[options].replace(/(build\.name|save_directory) = ".*"/g, '$1 = "{{slug}}"'); // estes dois não podem ter espaços
+        write(path.join(root, `extras/kind@${base}/${kind}`), files, root);
+    }
 }

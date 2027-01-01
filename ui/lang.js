@@ -90,7 +90,7 @@ globalThis.TEXTS = {
   "Abrir a pasta {x}": ["Abrir la carpeta {x}", "Ouvrir le dossier {x}", "Ordner {x} öffnen"],
   "Abrir um story.js ou story.json": ["Abrir un story.js o story.json", "Ouvrir un story.js ou story.json", "Eine story.js oder story.json öffnen"],
   "Abrir": ["Abrir", "Ouvrir", "Öffnen"],
-  "Acontece mal se escolhe.": ["Ocurre en cuanto se elige.", "Cela arrive dès que c'est choisi.", "Es passiert sofort bei der Wahl."],
+  "Acontece assim que se escolhe.": ["Ocurre en cuanto se elige.", "Cela arrive dès que c'est choisi.", "Es passiert sofort bei der Wahl."],
   "Ainda não acontece nada aqui. Escreve a primeira fala.": ["Aquí todavía no pasa nada. Escribe la primera frase.", "Il ne se passe encore rien ici. Écris la première réplique.", "Hier passiert noch nichts. Schreibe die erste Zeile."],
   "Alegria": ["Alegría", "Joie", "Freude"],
   "Alguém aparece": ["Alguien aparece", "Quelqu'un apparaît", "Jemand erscheint"],

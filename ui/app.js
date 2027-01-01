@@ -58,7 +58,7 @@ async function content(path, v) { if (typeof v === "string") return v; if (v.med
 async function create() {
   settle(); const story = Edit.clean(Tale()), bad = Core.check(story, tell).find(e => !e.warn); if (bad) return notice(`${bad.text.replace(/^./, c => c.toUpperCase())}.`); const base = await askBase(); if (!base) return; const files = {}, tested = base === "web" && askBase.tests, say = story.language === "pt" ? pt => pt : (pt, en) => en;
   if (base !== "web") notice(L("A preparar os ficheiros…", "Preparing the files…"), 20000); try { for (const [path, v] of Object.entries({ ...Export.build(story, base), ...Export.docs(base, story.name, say, tested), ...(tested && { "web-tests/tests.json": Export.tests(story, tell) }) })) files[path] = await content(path, v); } catch (e) { return notice(L("Não consegui juntar os ficheiros: {x}", "I couldn't gather the files: {x}", { x: e.message }), 9000); } notice("", 0);
-  clearTimeout(saving); easytp.save(pack()); await easytp.create({ base, options: { kind: "blank", tests: tested }, files, name: story.name });
+  clearTimeout(saving); easytp.save(pack()); await easytp.create({ base, options: { kind: "editor", tests: tested }, files, name: story.name });
 }
 
 // ---------- começar ----------
