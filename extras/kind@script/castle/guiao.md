@@ -4,8 +4,8 @@ O relógio parou e a rainha desapareceu. Tens até de manhã.
 
 ## Personagens
 
-- **Íris**: séria, contente, surpreendida, preocupada, zangada
-- **Guarda**: séria, com sono, surpreendida
+- **Íris**: seriedade, alegria, surpresa, preocupação, zanga
+- **Guarda**: seriedade, sono, surpresa
 
 ## Stats
 
@@ -24,13 +24,13 @@ _Salão_
 
 O relógio do castelo bate a décima primeira badalada. A décima segunda não chega.
 
-**Íris** _(preocupada)_: A rainha desapareceu. E tu és a única pessoa acordada.
+**Íris** _(preocupação)_: A rainha desapareceu. E tu és a única pessoa acordada.
 
-**Íris** _(séria)_: Sabes ler mapas, ou só sabes fazer perguntas?
+**Íris** _(seriedade)_: Sabes ler mapas, ou só sabes fazer perguntas?
 
 - **“As duas coisas. Vamos.”** _(+1 Coragem, +1 Confiança)_ → O guarda a dormir
 - **“Quem és tu, afinal?”** → O livro aberto
-  - **Íris** _(surpreendida)_: A maga do castelo. Ou o que sobra dela.
+  - **Íris** _(surpresa)_: A maga do castelo. Ou o que sobra dela.
 
 ### O guarda a dormir
 
@@ -40,7 +40,7 @@ O guarda ressona em pé. A chave do portão brilha-lhe no cinto.
 
 - **Tirar a chave devagarinho** _(+1 Coragem, ganha a chave do guarda)_ → Entre as árvores
 - **Acordá-lo com o feitiço** _(Falta: o feitiço do livro; +1 Confiança, +1 Coragem, ganha a chave do guarda)_ → Entre as árvores
-  - **Guarda** _(surpreendida)_: Minha senhora! A rainha foi para a floresta. Levem a chave!
+  - **Guarda** _(surpresa)_: Minha senhora! A rainha foi para a floresta. Levem a chave!
 - **Esperar que amanheça** → Final: O castelo adormecido
 
 ### O livro aberto
@@ -50,7 +50,7 @@ _Biblioteca_
 **Íris**: Alguém leu este feitiço hoje. Ainda está quente.
 
 - **Aprender o feitiço** _(+2 Confiança, ganha o feitiço do livro)_ → O guarda a dormir
-  - **Íris** _(contente)_: À primeira? Tens jeito para isto.
+  - **Íris** _(alegria)_: À primeira? Tens jeito para isto.
 - **Fechar o livro e fugir dali** _(−1 Coragem)_ → O guarda a dormir
 
 ## Capítulo 2: Para lá dos muros
@@ -61,7 +61,7 @@ _Falta: a chave do guarda_
 
 _Floresta_
 
-**Íris** _(preocupada)_: Está ali uma luz. Pode ser ela. Pode ser outra coisa.
+**Íris** _(preocupação)_: Está ali uma luz. Pode ser ela. Pode ser outra coisa.
 
 - **Ir à frente** _(Falta: Coragem 3 ou mais; +1 Confiança)_ → A rainha
 - **Dar a mão à Íris e ir com ela** _(Falta: Confiança 3 ou mais; +1 Coragem)_ → A rainha

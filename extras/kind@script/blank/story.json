@@ -8,7 +8,7 @@
       "name": "Ana",
       "color": "#c2415b",
       "look": { "skin":"#f4cdb0","hair":"#4a3126","cut":"bob","top":"hoodie","color":"#d9694f" },
-      "faces": { "calm":{"mood":"calm","name":"Normal"},"happy":{"mood":"happy","name":"Contente"},"sad":{"mood":"sad","name":"Triste"} }
+      "faces": { "calm":{"mood":"calm","name":"Normal"},"happy":{"mood":"happy","name":"Alegria"},"sad":{"mood":"sad","name":"Tristeza"} }
     }
   },
   "places": { "inicio":{"name":"Rua","scene":"street","time":"day"} },

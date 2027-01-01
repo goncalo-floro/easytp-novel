@@ -1,0 +1,67 @@
+name: Testes
+
+on:
+  push:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  versao:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: A release tem o mesmo número que a ferramenta
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "$TAG" = "v$(jq -r .version tool.json)"
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # às vezes o GitHub fica parado a meio disto: ao fim de 5 minutos tenta outra vez
+      - run: |
+          cd "$(mktemp -d)" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@^1.66.1 && for n in 1 2 3; do timeout 480 npx playwright install --with-deps chromium firefox webkit && exit 0; sudo pkill -9 "apt|dpkg" || true; sudo dpkg --configure -a || true; sleep 5; done; exit 1
+      - name: O que vem de ui/ está em dia
+        run: node making/build.mjs && git diff --exit-code bases extras
+      - name: Os textos estão em todas as línguas
+        run: node making/lang.mjs
+      - name: A versão é a mesma nos dois sítios
+        run: test "$(jq -r .version tool.json)" = "$(jq -r .version package.json)"
+      - run: node tests/command.mjs
+      - name: O Ren'Py e o ink jogam a mesma história
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/renpy.tar.bz2" https://www.renpy.org/dl/8.3.7/renpy-8.3.7-sdk.tar.bz2
+          tar -xjf "$RUNNER_TEMP/renpy.tar.bz2" -C "$RUNNER_TEMP"
+          (cd "$(mktemp -d)" && npm init -y >/dev/null && npm install --no-audit --no-fund inkjs@2 && INKJS="$PWD/node_modules/inkjs" node "$GITHUB_WORKSPACE/tests/ink.mjs")
+          RENPY="$RUNNER_TEMP/renpy-8.3.7-sdk/renpy.sh" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" node tests/renpy.mjs
+      - uses: actions/checkout@v7
+        with:
+          repository: goncalo-floro/easytp-tests
+          path: testes
+      - name: A interface, com a ferramenta Testes
+        run: TESTS=testes sh tests/own.sh all
+      - name: Os testes que cada jogo leva passam nos exemplos
+        run: |
+          for kind in letter castle blank; do
+            node novel.mjs example $kind > "$RUNNER_TEMP/$kind.json"
+            (cd "$(node novel.mjs new "$RUNNER_TEMP/$kind.json" "$RUNNER_TEMP/historias" | tail -1)" && node web-tests/run.mjs all)
+          done
+      - name: Instala-se no Easy Templates e cria um projeto com cada base
+        run: |
+          python -m pip install -q https://github.com/goncalo-floro/easy_templates/archive/refs/heads/main.zip
+          easytp install .
+          for base in web renpy ink script; do easytp novel new "Teste $base" --base $base --in "$RUNNER_TEMP"; done
+          test -s "$RUNNER_TEMP/Teste web/story.js" && test -s "$RUNNER_TEMP/Teste renpy/game/script.rpy" && test -s "$RUNNER_TEMP/Teste ink/story.ink" && test -s "$RUNNER_TEMP/Teste script/falas.csv"

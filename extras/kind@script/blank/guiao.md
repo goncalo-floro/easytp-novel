@@ -2,7 +2,7 @@
 
 ## Personagens
 
-- **Ana**: normal, contente, triste
+- **Ana**: normal, alegria, tristeza
 
 ## Capítulo 1: O começo
 
@@ -12,7 +12,7 @@ _Rua_
 
 Era uma vez...
 
-**Ana** _(contente)_: Olá! Escreve aqui o que eu digo.
+**Ana** _(alegria)_: Olá! Escreve aqui o que eu digo.
 
 → Final: Fim
 

@@ -61,7 +61,7 @@ globalThis.Export = (() => {
       ...Object.entries(story.endings).filter(([id]) => r.ends.has(id)).map(([id, e]) => ({ name: say(`Final: ${e.title}`, `Ending: ${e.title}`), do: ["open /", "js await import(new URL('web-tests/reader.js', document.baseURI).href), true", `js Reader.reach(game, ${JSON.stringify(id)}, ${JSON.stringify((r.routes[`end:${id}`] ?? []).map(p => p.choice))}${again[id] ? `, ${JSON.stringify([...r.ends].filter(x => !again[x]))}` : ""})`, `see ${e.title}`] })),
       { name: say("Gravar e continuar", "Save and continue"), do: [...begin, "js await import(new URL('web-tests/reader.js', document.baseURI).href), Reader.toChoice(game)", "js (globalThis.before = game.session.s.scene, sessionStorage.setItem('at', before), true)", "reload", ...(Object.values(story.scenes).some(s => s.choices?.length) ? [`click ${JSON.stringify(w.go)}`, "js game.session.s.scene === sessionStorage.getItem('at')"] : [])] },
       { name: say("Voltar atrás", "Going back"), do: [...begin, "js (game.next(), game.next(), game.next(), game.next(), globalThis.n = game.session.past.length, game.undo(), game.session.past.length < n)"] },
-      { name: say("Dedos, no telemóvel", "Fingers, on a phone"), do: ["phone", ...begin, "js (globalThis.n = game.session.past.length, true)", "click .vn-places", "click .vn-places", "click .vn-places", "js game.session.past.length > n"] }
+      { name: say("Dedos, no telemóvel", "Fingers, on a phone"), do: ["phone", ...begin, "js (globalThis.n = game.session.past.length, true)", "click .vn-view", "click .vn-view", "click .vn-view", "js game.session.past.length > n"] }
     ] }, null, 2) + "\n";
   }
   function docs(base, name, say, tested = false) {

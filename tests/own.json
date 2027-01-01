@@ -1,0 +1,164 @@
+{
+ "speak": "pt",
+ "language": "pt-PT",
+ "tests": [
+  {
+   "name": "Tutorial, jogar e voltar",
+   "do": [
+    "click Um verão, três capítulos e quatro finais",
+    "see A história está em pastas",
+    "click Clica para continuar",
+    "click Clica para continuar",
+    "click Clica para continuar",
+    "click Clica para continuar",
+    "click Clica para continuar",
+    "click Clica para continuar",
+    "click Clica para continuar",
+    "gone Clica para continuar",
+    "see Todos os caminhos têm fim.",
+    "click Jogar",
+    "click Começar",
+    "click Continuar",
+    "see Chegada",
+    "press Space",
+    "see O comboio deixa-te",
+    "click Voltar à história",
+    "see Um envelope na mesa"
+   ]
+  },
+  {
+   "name": "Escrever falas e desfazer",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "click Um verão, três capítulos e quatro finais",
+    "js (document.querySelectorAll('#script textarea')[1].focus(), true)",
+    "press Enter",
+    "js document.querySelectorAll('#script > .lines textarea').length === 4 && document.activeElement.value === '' && Scene.step.who === 'ana'",
+    "js (() => { const t = document.activeElement; t.value = 'Rui: Olá'; t.dispatchEvent(new Event('input', { bubbles: true })); return Scene.step.who === 'rui' && Scene.step.text === 'Olá'; })()",
+    "see .vn-name = Rui",
+    "js (settle(), true)",
+    "press Control+z",
+    "gone Olá",
+    "press Control+y",
+    "js App.story.scenes.estacao.steps.some(s => s.text === 'Olá')"
+   ]
+  },
+  {
+   "name": "Uma escolha, uma cena nova e um final",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "click Uma cena e um final, para fazeres tudo",
+    "js (() => { const s = Object.values(App.story.scenes)[0]; s.choices = [{ text: 'Fugir' }]; delete s.next; App.line = { choice: 0 }; change(); return true; })()",
+    "choose Leva a = Cena nova…",
+    "type Como se chama a cena? = O beco",
+    "click Criar",
+    "see O beco",
+    "see Não leva a lado nenhum",
+    "click Não leva a lado nenhum",
+    "choose Continua em = Final novo…",
+    "type Como se chama o final? = Perdido",
+    "click Criar",
+    "see Nunca se chega ao final",
+    "click \"Perdido\" in #ends",
+    "see Um caminho até cá",
+    "see O que acontece"
+   ]
+  },
+  {
+   "name": "Condições e efeitos",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "click Uma noite, uma chave e um feitiço",
+    "click \"A rainha\" in #tree",
+    "see Escolhas",
+    "click Stats",
+    "see O que a muda",
+    "click Apagar a stat",
+    "js (document.querySelector('dialog[open] .main').click(), true)",
+    "gone A tremer",
+    "see Todos os caminhos têm fim."
+   ]
+  },
+  {
+   "name": "Uma personagem nova",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "click Uma cena e um final, para fazeres tudo",
+    "click Personagens",
+    "click Personagem in #cast",
+    "type Como se chama? = Zé",
+    "click Criar",
+    "see Zé",
+    "click Óculos",
+    "js App.story.characters.ze.look.extras.includes('glasses')",
+    "choose Juntar uma expressão = Zanga",
+    "js App.story.characters.ze.faces.zanga.mood === 'angry'",
+    "click Apagar in .person",
+    "js (document.querySelector('dialog[open] .main').click(), true)",
+    "gone Zé"
+   ]
+  },
+  {
+   "name": "Cenários e aspeto",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "click Uma noite, uma chave e um feitiço",
+    "click Cenários",
+    "click \"Dia\" in #places",
+    "js App.story.places.salao.time === 'day'",
+    "click Aspeto",
+    "choose Letra = Kalam",
+    "js App.story.look.font === 'kalam' && getComputedStyle(document.querySelector('#stage .vn-text')).fontFamily.includes('Kalam')",
+    "click Só texto",
+    "js document.querySelector('#stage .vn').dataset.box === 'clear'",
+    "see Só texto"
+   ]
+  },
+  {
+   "name": "Fica guardado",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "click Uma noite, uma chave e um feitiço",
+    "see Doze badaladas",
+    "js new Promise(r => setTimeout(() => r(true), 1500))",
+    "reload",
+    "see Doze badaladas"
+   ]
+  },
+  {
+   "name": "Abrir um texto com erros",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "click Já tenho uma história daqui, ou um texto",
+    "type O texto da história = { \"name\": \"x\" }",
+    "click Abrir o texto colado",
+    "see Este ficheiro não funciona aqui",
+    "click Fechar",
+    "js (document.querySelector('.begin textarea').value = JSON.stringify(Examples.make('castle', 'pt')), true)",
+    "click Abrir o texto colado",
+    "see Doze badaladas"
+   ]
+  },
+  {
+   "name": "No telemóvel",
+   "do": [
+    "js (localStorage.setItem('novel-tutorial', '[\"story\",\"people\",\"places\",\"stats\",\"look\"]'), true)",
+    "reload",
+    "phone",
+    "click Uma noite, uma chave e um feitiço",
+    "click .show-folders",
+    "click O guarda a dormir",
+    "see O guarda ressona em pé.",
+    "js document.documentElement.scrollWidth <= innerWidth",
+    "see Escolhas"
+   ]
+  }
+ ]
+}

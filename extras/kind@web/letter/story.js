@@ -40,12 +40,12 @@ window.STORY = {
       "look": { "skin":"#f4cdb0","hair":"#7a4a2c","eyes":"#4f8a5c","cut":"tail","top":"overalls","color":"#4a78b8","under":"#f6e3d3","extras":["freckles"] },
       "faces": {
         "calm": { "mood":"calm","name":"Normal" },
-        "happy": { "mood":"happy","name":"Contente" },
-        "laugh": { "mood":"laugh","name":"A rir" },
-        "sad": { "mood":"sad","name":"Triste" },
-        "surprised": { "mood":"surprised","name":"Surpreendida" },
-        "shy": { "mood":"shy","name":"Envergonhada" },
-        "worried": { "mood":"worried","name":"Preocupada" }
+        "happy": { "mood":"happy","name":"Alegria" },
+        "laugh": { "mood":"laugh","name":"Riso" },
+        "sad": { "mood":"sad","name":"Tristeza" },
+        "surprised": { "mood":"surprised","name":"Surpresa" },
+        "shy": { "mood":"shy","name":"Vergonha" },
+        "worried": { "mood":"worried","name":"Preocupação" }
       }
     },
     "rui": {
@@ -53,18 +53,18 @@ window.STORY = {
       "color": "#2f7f74",
       "look": { "skin":"#c98d66","hair":"#2b2230","eyes":"#7a4a2c","cut":"spiky","top":"shirt","color":"#4a9c8f","extras":["glasses"] },
       "faces": {
-        "shy": { "mood":"shy","name":"Envergonhada" },
-        "happy": { "mood":"happy","name":"Contente" },
+        "shy": { "mood":"shy","name":"Vergonha" },
+        "happy": { "mood":"happy","name":"Alegria" },
         "calm": { "mood":"calm","name":"Normal" },
-        "surprised": { "mood":"surprised","name":"Surpreendida" },
-        "smirk": { "mood":"smirk","name":"Matreira" }
+        "surprised": { "mood":"surprised","name":"Surpresa" },
+        "smirk": { "mood":"smirk","name":"Malandrice" }
       }
     },
     "avo": {
       "name": "Avó Lena",
       "color": "#8a5aa8",
       "look": { "skin":"#fbe0cf","hair":"#8b8f9c","eyes":"#4a7a9c","cut":"bun","top":"sweater","color":"#8a5aa8","extras":["earrings","glasses"] },
-      "faces": { "happy":{"mood":"happy","name":"Contente"},"smirk":{"mood":"smirk","name":"Matreira"},"serious":{"mood":"serious","name":"Séria"} }
+      "faces": { "happy":{"mood":"happy","name":"Alegria"},"smirk":{"mood":"smirk","name":"Malandrice"},"serious":{"mood":"serious","name":"Seriedade"} }
     }
   },
   "places": {

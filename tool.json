@@ -1,19 +1,188 @@
 {
   "easytp": 1,
   "id": "novel",
-  "name": { "pt": "Novela", "en": "Novel" },
+  "name": {
+    "pt": "Novela",
+    "en": "Novel"
+  },
   "version": "0.1.0",
   "description": {
     "pt": "Faz visual novels com personagens, expressões, stats, escolhas e vários finais, para o browser, o telemóvel, o Ren'Py e o ink.",
     "en": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink."
   },
-  "bases": { "web": { "pt": "Browser, telemóvel e Windows", "en": "Browsers, phones and Windows" }, "renpy": "Ren'Py 8", "ink": { "pt": "ink (Unity, Godot, Unreal)", "en": "ink (Unity, Godot, Unreal)" }, "script": { "pt": "Guião e falas", "en": "Script and lines" } },
+  "bases": {
+    "web": {
+      "pt": "Browser, telemóvel e Windows",
+      "en": "Browsers, phones and Windows"
+    },
+    "renpy": "Ren'Py 8",
+    "ink": {
+      "pt": "ink (Unity, Godot, Unreal)",
+      "en": "ink (Unity, Godot, Unreal)"
+    },
+    "script": {
+      "pt": "Guião e falas",
+      "en": "Script and lines"
+    }
+  },
   "options": {
     "kind": {
       "type": "choice",
-      "name": { "pt": "Começar com", "en": "Start with" },
-      "choices": { "letter": { "pt": "A carta sem nome", "en": "The unsigned letter" }, "castle": { "pt": "Meia-noite no castelo", "en": "Midnight at the castle" }, "blank": { "pt": "História vazia", "en": "Empty story" } }
+      "name": {
+        "pt": "Começar com",
+        "en": "Start with"
+      },
+      "choices": {
+        "letter": {
+          "pt": "A carta sem nome",
+          "en": "The unsigned letter"
+        },
+        "castle": {
+          "pt": "Meia-noite no castelo",
+          "en": "Midnight at the castle"
+        },
+        "blank": {
+          "pt": "História vazia",
+          "en": "Empty story"
+        }
+      }
     },
-    "tests": { "type": "bool", "default": true, "name": { "pt": "Com testes, que correm sozinhos no GitHub (só para o browser)", "en": "With tests that run by themselves on GitHub (browser only)" } }
+    "tests": {
+      "type": "bool",
+      "default": true,
+      "name": {
+        "pt": "Com testes, que correm sozinhos no GitHub (só para o browser)",
+        "en": "With tests that run by themselves on GitHub (browser only)"
+      }
+    }
+  },
+  "can": [
+    {
+      "pt": "Visual novels com personagens, expressões, cenários e falas",
+      "en": "Visual novels with characters, expressions, places and dialogue"
+    },
+    {
+      "pt": "Stats que mudam a cara das personagens e abrem caminhos",
+      "en": "Stats that change how characters look and open paths"
+    },
+    {
+      "pt": "A história em pastas: capítulos, escolhas e vários finais",
+      "en": "The story in folders: chapters, choices and several endings"
+    },
+    {
+      "pt": "Confirmar que todos os caminhos têm fim, e como se chega a cada final",
+      "en": "Check that every path ends, and how to reach each ending"
+    },
+    {
+      "pt": "Personagens e cenários desenhados, ou as tuas imagens, letras e música",
+      "en": "Drawn characters and places, or your own pictures, fonts and music"
+    },
+    {
+      "pt": "Sai para browser, telemóvel, Windows, Ren'Py e ink, e como guião",
+      "en": "Exports to browsers, phones, Windows, Ren'Py and ink, and as a script"
+    }
+  ],
+  "commands": {
+    "new": {
+      "use": {
+        "pt": "HISTORIA.json [PASTA]",
+        "en": "STORY.json [FOLDER]"
+      },
+      "about": {
+        "pt": "Fazer a visual novel",
+        "en": "Make the visual novel"
+      },
+      "first": true,
+      "more": {
+        "pt": "Cria uma pasta com o nome da história. Nunca escreve por cima de outra.",
+        "en": "Creates a folder with the story's name. It never overwrites another one."
+      },
+      "options": {
+        "--base": {
+          "arg": "web|renpy|ink|script",
+          "about": {
+            "pt": "web para browser, telemóvel e Windows (o normal), um projeto Ren'Py 8, um ficheiro ink, ou o guião com uma tabela de falas",
+            "en": "web for browsers, phones and Windows (the default), a Ren'Py 8 project, an ink file, or the script with a table of lines"
+          }
+        },
+        "--name": {
+          "arg": {
+            "pt": "NOME",
+            "en": "NAME"
+          },
+          "about": {
+            "pt": "Outro nome para a história",
+            "en": "Another name for the story"
+          }
+        },
+        "--no-tests": {
+          "about": {
+            "pt": "Sem os testes que cada projeto leva",
+            "en": "Without the tests that come with each project"
+          }
+        }
+      },
+      "examples": [
+        "new story.json",
+        "new story.json --base renpy"
+      ]
+    },
+    "check": {
+      "use": {
+        "pt": "HISTORIA.json",
+        "en": "STORY.json"
+      },
+      "about": {
+        "pt": "Dizer o que está mal, e como se chega a cada final",
+        "en": "Say what is wrong, and how to reach each ending"
+      },
+      "examples": [
+        "check story.json"
+      ]
+    },
+    "tree": {
+      "use": {
+        "pt": "HISTORIA.json",
+        "en": "STORY.json"
+      },
+      "about": {
+        "pt": "Mostrar a história em pastas, com o que está trancado",
+        "en": "Show the story in folders, with what is locked"
+      },
+      "examples": [
+        "tree story.json"
+      ]
+    },
+    "update": {
+      "use": {
+        "pt": "PASTA",
+        "en": "FOLDER"
+      },
+      "about": {
+        "pt": "Atualizar um projeto depois de mudares o story.js",
+        "en": "Update a project after you change its story.js"
+      },
+      "more": {
+        "pt": "Nos outros formatos, o ficheiro a mudar é o story.json. As imagens que mudaste ficam como estão.",
+        "en": "In the other formats, the file to change is story.json. Pictures you changed stay as they are."
+      },
+      "examples": [
+        {
+          "pt": "update \"A minha história\"",
+          "en": "update \"My story\""
+        }
+      ]
+    },
+    "example": {
+      "use": "[letter|castle|blank]",
+      "about": {
+        "pt": "Mostrar uma história inteira, para começares",
+        "en": "Print a whole story to start from"
+      },
+      "first": true,
+      "examples": [
+        "example letter > story.json"
+      ]
+    }
   }
 }

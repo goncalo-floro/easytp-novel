@@ -26,11 +26,11 @@
       "color": "#7f5cc4",
       "look": { "skin":"#9c6644","hair":"#2b2230","eyes":"#8a5cc4","cut":"curly","top":"coat","color":"#4a3a86","under":"#e9dff6","extras":["earrings"] },
       "faces": {
-        "serious": { "mood":"serious","name":"Séria" },
-        "happy": { "mood":"happy","name":"Contente" },
-        "surprised": { "mood":"surprised","name":"Surpreendida" },
-        "worried": { "mood":"worried","name":"Preocupada" },
-        "angry": { "mood":"angry","name":"Zangada" }
+        "serious": { "mood":"serious","name":"Seriedade" },
+        "happy": { "mood":"happy","name":"Alegria" },
+        "surprised": { "mood":"surprised","name":"Surpresa" },
+        "worried": { "mood":"worried","name":"Preocupação" },
+        "angry": { "mood":"angry","name":"Zanga" }
       }
     },
     "guarda": {
@@ -38,11 +38,7 @@
       "color": "#3f7a58",
       "size": 1.05,
       "look": { "skin":"#f4cdb0","hair":"#8b8f9c","cut":"short","top":"coat","color":"#3f5a7c","build":"broad","extras":["beard"] },
-      "faces": {
-        "serious": { "mood":"serious","name":"Séria" },
-        "sleepy": { "mood":"sleepy","name":"Com sono" },
-        "surprised": { "mood":"surprised","name":"Surpreendida" }
-      }
+      "faces": { "serious":{"mood":"serious","name":"Seriedade"},"sleepy":{"mood":"sleepy","name":"Sono"},"surprised":{"mood":"surprised","name":"Surpresa"} }
     }
   },
   "places": {

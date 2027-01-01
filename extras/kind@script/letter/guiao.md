@@ -4,9 +4,9 @@ Um verão, uma carta que não diz de quem é, e três dias para descobrir.
 
 ## Personagens
 
-- **Ana**: normal, contente, a rir, triste, surpreendida, envergonhada, preocupada
-- **Rui**: envergonhada, contente, normal, surpreendida, matreira
-- **Avó Lena**: contente, matreira, séria
+- **Ana**: normal, alegria, riso, tristeza, surpresa, vergonha, preocupação
+- **Rui**: vergonha, alegria, normal, surpresa, malandrice
+- **Avó Lena**: alegria, malandrice, seriedade
 
 ## Stats
 
@@ -29,25 +29,25 @@ _Estação_
 
 O comboio deixa-te na vila da tua avó às onze em ponto. Cheira a sal e a pão quente.
 
-**Ana** _(a rir)_: {player}! Cresceste. Ou fui eu que encolhi?
+**Ana** _(riso)_: {player}! Cresceste. Ou fui eu que encolhi?
 
 A Ana. Três verões sem a ver, e continua a falar antes de pensar.
 
 - **Dar-lhe um abraço** _(+2 Amizade)_ → Um envelope na mesa
-  - **Ana** _(contente)_: Pronto, pronto. Também tive saudades.
+  - **Ana** _(alegria)_: Pronto, pronto. Também tive saudades.
 - **Acenar de longe** → Um envelope na mesa
-  - **Ana** _(preocupada)_: Ah. Um aceno. Muito bem.
+  - **Ana** _(preocupação)_: Ah. Um aceno. Muito bem.
 
 ### Um envelope na mesa
 
 _Café da avó_
 
-**Avó Lena** _(contente)_: Senta-te, que já te trago o leite-creme.
+**Avó Lena** _(alegria)_: Senta-te, que já te trago o leite-creme.
 
 Debaixo do açucareiro há um envelope. Lá dentro, uma frase: *“Este verão, não me deixes ficar calada.”* Não está assinada.
 
 - **Mostrar a carta à Ana** _(+2 Amizade, ganha a carta)_ → A carta no bolso
-  - **Ana** _(surpreendida)_: Uma carta a sério? Em papel? Temos de descobrir de quem é.
+  - **Ana** _(surpresa)_: Uma carta a sério? Em papel? Temos de descobrir de quem é.
 - **Guardar a carta sem dizer nada** _(−1 Amizade, −1 Coragem, ganha a carta)_ → A carta no bolso
 - **Deixá-la onde estava** → O Rui e a guitarra
 
@@ -71,14 +71,14 @@ Ao fim da tarde há alguém a tocar na praia. Pára mal te vê.
 
 - **“Toca outra vez?”** _(+3 À-vontade)_ → A música sem fim
 - **Perguntar-lhe pela carta** _(Falta: a carta; +1 Coragem, +1 À-vontade)_ → As fichas antigas
-  - **Rui** _(surpreendida)_: Não é minha. Mas conheço essa letra. Já a vi nas fichas da biblioteca.
+  - **Rui** _(surpresa)_: Não é minha. Mas conheço essa letra. Já a vi nas fichas da biblioteca.
 - **Pedir desculpa e ir embora** → Não dormir
 
 ### A música sem fim
 
 _Praia_
 
-**Rui** _(contente)_: Falta-lhe o fim. Nunca sei como acabar as coisas.
+**Rui** _(alegria)_: Falta-lhe o fim. Nunca sei como acabar as coisas.
 
 Ficam até a maré vos chegar aos pés.
 
@@ -136,7 +136,7 @@ _O teu quarto_
 
 No fundo da gaveta está um caderno teu, de há três verões. Faltam-lhe páginas.
 
-**Avó Lena** _(matreira)_: Demoraste. Ela copiou a tua frase, sabes? Mas a primeira carta foste tu que a escreveste.
+**Avó Lena** _(malandrice)_: Demoraste. Ela copiou a tua frase, sabes? Mas a primeira carta foste tu que a escreveste.
 
 → Final: Foste tu
 
@@ -144,7 +144,7 @@ No fundo da gaveta está um caderno teu, de há três verões. Faltam-lhe págin
 
 _Estação_
 
-_(Falta: Amizade 5 ou mais)_ **Ana** _(triste)_: Para o ano voltas. Não é uma pergunta.
+_(Falta: Amizade 5 ou mais)_ **Ana** _(tristeza)_: Para o ano voltas. Não é uma pergunta.
 
 _(Falta: Amizade 4 ou menos)_ **Ana**: Boa viagem.
 
