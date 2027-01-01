@@ -1,6 +1,6 @@
 {
   "name": "easytp-novel",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Make visual novels with characters, stats, choices and endings from one short JSON file",
   "repository": "github:goncalo-floro/easytp-novel",
   "homepage": "https://goncalo-floro.github.io/easytp-novel/",

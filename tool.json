@@ -5,7 +5,7 @@
     "pt": "Novela",
     "en": "Novel"
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": {
     "pt": "Faz visual novels com personagens, expressões, stats, escolhas e vários finais, para o browser, o telemóvel, o Ren'Py e o ink.",
     "en": "Make visual novels with characters, expressions, stats, choices and several endings, for browsers, phones, Ren'Py and ink."
@@ -74,6 +74,10 @@
       "en": "The story in folders: chapters, choices and several endings"
     },
     {
+      "pt": "Começar de um esquema em papel: caixas e linhas passam a cenas e escolhas",
+      "en": "Start from a plan on paper: boxes and lines become scenes and choices"
+    },
+    {
       "pt": "Confirmar que todos os caminhos têm fim, e como se chega a cada final",
       "en": "Check that every path ends, and how to reach each ending"
     },
@@ -89,8 +93,8 @@
   "commands": {
     "new": {
       "use": {
-        "pt": "HISTORIA.json [PASTA]",
-        "en": "STORY.json [FOLDER]"
+        "pt": "HISTORIA.json|DESENHO.jpg [PASTA]",
+        "en": "STORY.json|DRAWING.jpg [FOLDER]"
       },
       "about": {
         "pt": "Fazer a visual novel",
@@ -124,6 +128,13 @@
             "pt": "Sem os testes que cada projeto leva",
             "en": "Without the tests that come with each project"
           }
+        },
+        "--names": {
+          "arg": "\"N=X\"",
+          "about": {
+            "pt": "Quando o nome da caixa N foi mal lido: é X. Vazio deixa-a de fora",
+            "en": "When the name of box N was misread: it is X. Empty leaves it out"
+          }
         }
       },
       "examples": [
@@ -142,6 +153,45 @@
       },
       "examples": [
         "check story.json"
+      ]
+    },
+    "draw": {
+      "use": {
+        "pt": "DESENHO.jpg [HISTORIA.json]",
+        "en": "DRAWING.jpg [STORY.json]"
+      },
+      "about": {
+        "pt": "A história de um esquema em papel, para a escreveres depois",
+        "en": "The story from a plan on paper, to write it afterwards"
+      },
+      "more": {
+        "pt": "Cada caixa é uma cena, cada linha uma escolha, e uma caixa de onde nada sai é um final. Lê-se de cima para baixo, ou da esquerda para a direita.",
+        "en": "Each box is a scene, each line a choice, and a box nothing leaves is an ending. It reads from top to bottom, or from left to right."
+      },
+      "options": {
+        "--names": {
+          "arg": "\"N=X\"",
+          "about": {
+            "pt": "Quando o nome da caixa N foi mal lido: é X. Vazio deixa-a de fora",
+            "en": "When the name of box N was misread: it is X. Empty leaves it out"
+          }
+        },
+        "--name": {
+          "arg": {
+            "pt": "NOME",
+            "en": "NAME"
+          },
+          "about": {
+            "pt": "Outro nome para a história",
+            "en": "Another name for the story"
+          }
+        }
+      },
+      "examples": [
+        {
+          "pt": "draw esquema.jpg story.json",
+          "en": "draw plan.jpg story.json"
+        }
       ]
     },
     "tree": {
