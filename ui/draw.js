@@ -22,6 +22,13 @@ globalThis.Draw = (() => {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" stroke-linecap="round" stroke-linejoin="round"${attrs}>${defs.length ? `<defs>${defs.join("")}</defs>` : ""}\n${body}\n</svg>\n`;
   }
 
+  /** O mesmo, desenhado já num canvas do browser. k é o tamanho, e o resto é o bocado que se quer. Custa uma vez, e não cada vez que aparece. */
+  function canvas({ w, h, shapes }, k = 1, [x, y, cw, ch] = [0, 0, w, h]) {
+    const c = document.createElement("canvas"); c.width = Math.round(cw * k); c.height = Math.round(ch * k); const g = c.getContext("2d"); g.scale(c.width / cw, c.height / ch); g.translate(-x, -y); g.lineCap = g.lineJoin = "round";
+    const paint = f => { if (typeof f !== "object") return f; const q = g.createLinearGradient(f.x1, f.y1, f.x2, f.y2); for (const [at, color, o] of f.stops) q.addColorStop(at, o === undefined ? color : `rgb(${rgb(color).join(" ")} / ${o})`); return q; };
+    for (const s of shapes) { const d = new Path2D(s.d); g.save(); if (s.clip) g.clip(new Path2D(s.clip)); g.globalAlpha = s.a ?? 1; if (s.fill) { g.fillStyle = paint(s.fill); g.fill(d); } if (s.line) { g.strokeStyle = paint(s.line); g.lineWidth = s.w ?? 3; g.stroke(d); } g.restore(); } return c;
+  }
+
   // ---------- pontos ----------
   /** Um caminho passa a linhas direitas, já no tamanho certo. */
   function flat(d, k) {
@@ -67,5 +74,5 @@ globalThis.Draw = (() => {
     const data = new Uint8ClampedArray(W * H * 4); for (let i = 0; i < W * H; i++) { data[i * 4] = C[i * 3]; data[i * 4 + 1] = C[i * 3 + 1]; data[i * 4 + 2] = C[i * 3 + 2]; data[i * 4 + 3] = A[i] * 255; }
     return { w: W, h: H, data };
   }
-  return { ellipse, box, poly, move, mirror, mix, grade, svg, pixels, rgb, hex };
+  return { canvas, ellipse, box, poly, move, mirror, mix, grade, svg, pixels, rgb, hex };
 })();

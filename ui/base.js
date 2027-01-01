@@ -37,12 +37,19 @@ const Pics = {
   keep(key, make) { let url = this.cache.get(key); if (!url) { if (this.cache.size > 400) this.cache.clear(); this.cache.set(key, url = `data:image/svg+xml,${encodeURIComponent(Draw.svg(make()))}`); } return url; },
   person: (look, mood) => Pics.keep(`p:${mood}:${JSON.stringify(look)}`, () => People.draw(look, mood)),
   scene: (scene, time, color) => Pics.keep(`s:${scene}:${time}:${color}`, () => Places.draw(scene ?? "plain", time, color)),
+  /** Um desenho pequeno, num canvas: muito mais leve do que um SVG quando há muitos no ecrã. */
+  small(key, make) { let c = this.cache.get(key); if (!c) { if (this.cache.size > 400) this.cache.clear(); this.cache.set(key, c = make()); } const out = el("canvas", { width: c.width, height: c.height }); out.getContext("2d").drawImage(c, 0, 0); return out; },
+  head: (look, mood) => Pics.small(`h:${mood}:${JSON.stringify(look)}`, () => Draw.canvas(People.draw(look, mood), 184 / 337, [152, 118, 337, 337])),
+  body: look => Pics.small(`b:${JSON.stringify(look)}`, () => Draw.canvas(People.draw(look, "calm"), 132 / 492, [74, 305, 492, 492])),
+  spot: (scene, time, color, w = 92) => Pics.small(`v${w}:${scene}:${time}:${color}`, () => Draw.canvas(Places.draw(scene ?? "plain", time, color), w / 1280)),
+  /** A capa de um exemplo: o cenário com gente à frente. */
+  cover(story) { const k = story.look ?? {}, p = story.places[k.title ?? Object.keys(story.places)[0]], w = 480, h = 270, c = this.spot(p.scene, p.time, p.color, w), g = c.getContext("2d"), all = (Story.list(k.cast).length ? Story.list(k.cast) : Object.keys(story.characters)).slice(0, 2), tall = h * .92, wide = tall * .64; all.forEach((id, i) => { const who = story.characters[id], v = Object.values(who.faces)[0]; g.drawImage(Draw.canvas(People.draw(who.look, v.mood), tall / 1000 * 1.5), (all.length > 1 ? [.3, .7][i] : .5) * w - wide / 2, h - tall, wide, tall); }); return c; },
   /** Os endereços das imagens e dos sons, para o palco e para o jogo. */
   of(story = Tale()) { return { place: id => { const p = story.places?.[id]; return !p ? "" : p.file ? Pics.own(p) : Pics.scene(p.scene, p.time, p.color); }, face: (who, f) => { const c = story.characters[who], v = c?.faces[f] ?? Object.values(c?.faces ?? {})[0]; return !v ? "" : v.file ? Pics.own(v) : Pics.person(c.look, v.mood); }, sound: id => story.sounds?.[id] ? Pics.own(story.sounds[id]) : "", font: id => story.fonts?.[id] ? Pics.own(story.fonts[id]) : "" }; }
 };
 /** A cara de uma personagem, num quadrado pequeno. */
-const mug = (who, face, story = Tale()) => { const c = story.characters[who], f = c?.faces[face] ? face : Object.keys(c?.faces ?? {})[0], own = c?.faces[f]?.file; return el("span", { className: own ? "mug own" : "mug", ariaHidden: "true" }, f && el("img", { src: Pics.of(story).face(who, f), alt: "", loading: "lazy" })); };
-const view = (id, story = Tale()) => el("span", { className: "view", ariaHidden: "true" }, story.places?.[id] && el("img", { src: Pics.of(story).place(id), alt: "", loading: "lazy" }));
+const mug = (who, face, story = Tale()) => { const c = story.characters[who], f = c?.faces[face] ? face : Object.keys(c?.faces ?? {})[0], own = c?.faces[f]?.file; return el("span", { className: own ? "mug own" : "mug", ariaHidden: "true" }, f && (own ? el("img", { src: Pics.of(story).face(who, f), alt: "", loading: "lazy" }) : Pics.head(c.look, c.faces[f].mood))); };
+const view = (id, story = Tale(), wide = 92) => el("span", { className: "view", ariaHidden: "true" }, story.places?.[id] && (p => p.file ? el("img", { src: Pics.own(p), alt: "", loading: "lazy" }) : Pics.spot(p.scene, p.time, p.color, wide))(story.places[id]));
 const PICTURES = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"], SOUNDS = [".ogg", ".mp3", ".wav", ".m4a"], LETTERS = [".ttf", ".otf", ".woff2", ".woff"];
 /** Pede ficheiros da pessoa: [{ file, picture }], picture é o nome que tinha. */
 const pick = async (kinds, many) => (await easytp.pick(kinds, many)).map(f => ({ file: f.file, picture: f.name }));
