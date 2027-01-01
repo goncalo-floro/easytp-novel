@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 for (const f of ["story", "core", "draw", "people", "places", "play", "ink", "examples"]) await import(`../ui/${f}.js`);
-const ink = createRequire(import.meta.url)(`${process.env.INKJS ?? "inkjs"}/full`), Compiler = ink.Compiler ?? ink.default?.Compiler;
+const ink = createRequire(import.meta.url)(`${process.env.INKJS ?? "inkjs"}/dist/ink-full.js`), Compiler = ink.Compiler ?? ink.default?.Compiler;
 const marks = { name: "Marcas", language: "pt", stats: { a: { start: 0, max: 3, levels: [{ from: 2, flag: "alto", add: { b: 1 } }] }, b: { start: 1, min: -2 } }, characters: { x: { name: "X", faces: { n: { mood: "calm" } } } }, places: {}, chapters: [{ id: "c", scenes: ["um", "fim-do-dia"] }], scenes: { um: { steps: [{ text: "- {chaveta} [x] | ~ # // -> ok" }, { who: "x", text: "**a** *b*" }], choices: [{ text: "Mais [1]", add: { a: 1 }, steps: [{ text: "mais" }] }, { text: "Uma vez", once: true, add: { b: -2 } }, { text: "Sair", if: ["has alto", "b <= 2"], to: "fim-do-dia" }] }, "fim-do-dia": { steps: [{ if: "seen um", text: "= sim" }], next: [{ if: "b == 2", to: "end:bom" }, { to: "end:mau" }] } }, endings: { bom: { title: "Bom" }, mau: { title: "Mau" } } };
 let games = 0; for (const story of [Examples.make("letter", "pt"), Examples.make("castle", "en"), marks]) {
   const errors = [], code = Ink.write(story, Play.wordsOf(story)); let made; try { made = new Compiler(code, { errorHandler: (m, t) => { if (!/TODO/.test(m)) errors.push(m); } }).Compile(); } catch (e) { errors.push(e.message); } assert.deepEqual(errors, [], code.split("\n").map((l, i) => `${i + 1} ${l}`).join("\n")); const json = made.ToJson();
