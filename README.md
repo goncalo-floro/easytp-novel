@@ -39,6 +39,8 @@ npx github:goncalo-floro/easytp-novel example letter > story.json
 npx github:goncalo-floro/easytp-novel new story.json
 ```
 
+Para a mostrares, a [Montra](https://github.com/goncalo-floro/easytp-showcase) faz as capas, as imagens, um vídeo da história a ler-se sozinha e um site com ela lá dentro: `easytp showcase all story.json`.
+
 ## Para uma IA
 
 Um ficheiro curto descreve a história toda. Está no [GUIDE.md](GUIDE.md) e no [FORMAT.md](FORMAT.md), e um comando diz o que está mal e como se chega a cada final, sem ser preciso jogar.

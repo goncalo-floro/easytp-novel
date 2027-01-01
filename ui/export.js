@@ -10,7 +10,9 @@ globalThis.Export = (() => {
   const fontsUsed = story => [...new Set([story.look?.font ?? "newsreader", story.look?.titleFont, ...Object.values(story.characters).map(c => c.font)].filter(f => f && Object.hasOwn(OURS, f)))];
 
   /** { caminho: texto, { shapes } para um desenho nosso, { media } para um ficheiro da pessoa, ou { ours } para um ficheiro da ferramenta }. */
-  function build(story, base) {
+  /** Uma história pode não ter personagens, sítios ou stats: ficam vazios, para ninguém ter de perguntar. */
+  const whole = story => ({ ...story, characters: story.characters ?? {}, places: story.places ?? {}, stats: story.stats ?? {} });
+  function build(story, base) { story = whole(story);
     const files = {}, own = structuredClone(story), w = Play.wordsOf(story), root = base === "renpy" ? "game/" : "", art = base === "renpy" ? ".png" : ".svg", media = (at, v, name) => { files[`${root}${at}`] = { media: v }; return at; };
     if (base === "web" || base === "renpy") {
       for (const [id, c] of Object.entries(story.characters)) for (const [f, v] of Object.entries(c.faces)) { const at = `images/people/${id}-${f}`; if (v.file) own.characters[id].faces[f].file = media(at + ext(v.name2 ?? v.picture ?? v.file, ".png"), v.file); else files[`${root}${at}${art}`] = person(c, f); }
